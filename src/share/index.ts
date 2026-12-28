@@ -58,7 +58,8 @@ function isLocalhost(): boolean {
 }
 
 function shareOrigin(): string {
-  if (!isLocalhost()) return location.origin;
+  // BASE_URL keeps the sub-path when hosted under one, e.g. GitHub Pages project sites
+  if (!isLocalhost()) return (location.origin + import.meta.env.BASE_URL).replace(/\/+$/, '');
   return (import.meta.env.VITE_SITE_URL || '').replace(/\/+$/, '');
 }
 
