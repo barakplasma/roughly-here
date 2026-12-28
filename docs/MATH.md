@@ -6,7 +6,7 @@ This document describes the exact measurement, routing, calibration, and uncerta
 
 ```mermaid
 flowchart TD
-    A["Browser Probing (18 scouts, ~24+14 nearby, 8 refined)"] --> B["Physical Hard Bounds (SMF-28 205.2 km/ms)"]
+    A["Browser Probing (18 scouts, 14 regional, ~24+14 nearby, 8 refined)"] --> B["Physical Hard Bounds (SMF-28 205.2 km/ms)"]
     B --> C{"Feasible on 2° Global Grid?"}
     C -- "No (n >= 6, no tiny seed)" --> D["Pruner 1: Consensus Drop (<= 15%)"]
     D --> E["Joint Calibration & 3-Round IRLS"]
@@ -28,7 +28,8 @@ To minimize load on public cloud endpoints while maximizing local geometric prec
 | Parameter | Value | Role |
 |---|---|---|
 | `SCOUTS` | `18` | Round-1 farthest-first spread across Tier-1 providers (preferring `uncertaintyKm <= 100` on co-located ties) |
-| `NEAR_ROUNDS` | `[24, 14]` | Subsequent rounds nearest the interim estimate (up to `56` public anchors + self-hosted `own` anchors) |
+| `REGIONAL_SCOUTS` / `REGION_KM` | `14` / `4500 km` | Round-2 spread around the rough fix, so a country reached only through a distant hub is still sampled itself |
+| `NEAR_ROUNDS` | `[24, 14]` | Subsequent rounds nearest the interim estimate (up to `70` public anchors + self-hosted `own` anchors) |
 | `PER_PLACE` / `SAME_PLACE_KM` | `2` / `60 km` | Caps requests per metro area, preferring distinct providers for a city's second slot |
 | `SAMPLES` / `NEAR_EXTRA_SAMPLES` | `4` / `3` | Keeps the minimum valid RTT per host (least queueing delay); adds 3 extra samples if below adaptive `nearMs` |
 | `BURST_SAMPLES` (`MIN`..`MAX`) | `4`..`8` | When any wall-clock sample reads `0 ms` (without TAO), runs back-to-back requests until `>= 4` succeed and `dt > 0` |

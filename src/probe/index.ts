@@ -2,7 +2,7 @@
 import type { Anchor, Estimate, PingResult, SimulationRun } from '../types';
 import { estimate, toPingResult } from '../estimator';
 import { haversineKm } from '../geo';
-import { NEAR_ROUNDS, pickNear, pickSpread, SAME_PLACE_KM, SCOUTS, SEED_MIN_FOR_NEAR_ONLY } from './plan';
+import { NEAR_ROUNDS, pickNear, pickRegional, pickSpread, SAME_PLACE_KM, SCOUTS, SEED_MIN_FOR_NEAR_ONLY } from './plan';
 
 const SAMPLES = 4;
 /** Baseline adaptive windows above running minRtt so mobile/Starlink/VPN users still sample nearby hosts. */
@@ -509,6 +509,7 @@ export function runLive(opts: LiveOptions): SimulationRun {
     opts.onStage?.('scouts');
     await ask([...own, ...pickSpread(remaining.filter((a) => a.kind !== 'own'), SCOUTS)]);
     if (opts.askAll) return void (await ask(remaining.slice()));
+    if (!cancelled && last) await ask(pickRegional(remaining, last.center));
     if (NEAR_ROUNDS.length > 0 && !cancelled && last && remaining.length > 0) {
       opts.onStage?.('nearby');
     }

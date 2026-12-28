@@ -7,7 +7,7 @@ import { REALISTIC_RUNS, type RealisticRun } from '../estimator/testFixtures';
 import { haversineKm } from '../geo';
 import { createNetwork, type NetworkFile } from '../network';
 import type { Anchor, LatLon } from '../types';
-import { NEAR_ROUNDS, nearPlannedCount, PER_PLACE, pickNear, pickSpread, plannedCount, SCOUT_PROVIDERS, SCOUTS } from './plan';
+import { NEAR_ROUNDS, nearPlannedCount, PER_PLACE, pickNear, pickRegional, pickSpread, plannedCount, SCOUT_PROVIDERS, SCOUTS } from './plan';
 
 afterEach(() => {
   setNetwork(null);
@@ -26,11 +26,12 @@ function replayRun(run: RealisticRun, seed: number) {
     return estimate(asked.map((a) => toPingResult(a, rtt.get(a.id)!)));
   };
   let est = ask(pickSpread(remaining, SCOUTS, random));
+  est = ask(pickRegional(remaining, est.center, random));
   for (const n of NEAR_ROUNDS) est = ask(pickNear(remaining, asked, est.center, n, random));
   return { est, asked };
 }
 
-/** Runs the staged 56-server plan over LIVE_ANCHORS with simulated RTTs. */
+/** Runs the staged plan over LIVE_ANCHORS with simulated RTTs. */
 function simulatePlan(truth: LatLon, seed: number, rttPenaltyMs: (a: Anchor) => number = () => 0) {
   const random = mulberry32(seed);
   let remaining = LIVE_ANCHORS.slice();
@@ -42,6 +43,7 @@ function simulatePlan(truth: LatLon, seed: number, rttPenaltyMs: (a: Anchor) => 
     return estimate(asked.map((a) => toPingResult(a, rtts.get(a.id)!)));
   };
   let est = ask(pickSpread(remaining, SCOUTS, random));
+  est = ask(pickRegional(remaining, est.center, random));
   for (const n of NEAR_ROUNDS) est = ask(pickNear(remaining, asked, est.center, n, random));
   return { est, asked };
 }
@@ -100,6 +102,15 @@ describe('the plan of which servers to ask', () => {
     }
   });
 
+  it('asks a server in Israel even when the first fix is a European traffic hub', () => {
+    for (const hub of [{ lat: 48.86, lon: 2.35 }, { lat: 45.46, lon: 9.19 }, { lat: 50.11, lon: 8.68 }]) {
+      for (let seed = 1; seed <= 40; seed++) {
+        const picked = pickRegional(LIVE_ANCHORS, hub, mulberry32(seed));
+        expect(picked.some((a) => a.country === 'Israel'), `${hub.lat},${hub.lon} seed ${seed}`).toBe(true);
+      }
+    }
+  });
+
   it('prefers distinct providers when filling a city second slot', () => {
     const pool: Anchor[] = [
       { id: 'do-1', city: 'SF', country: 'US', lat: 37.77, lon: -122.42, provider: 'digitalocean', uncertaintyKm: 100 },
@@ -149,10 +160,21 @@ describe('expanded international anchor coverage', () => {
   const net = createNetwork(networkFile as unknown as NetworkFile);
   const people = decodePeople(peopleFile);
 
-  it('has unique valid HTTPS commercial-cloud anchors with no volunteer mirrors', () => {
+  it('uses gap servers only in countries without a cloud anchor, and never as global scouts', () => {
+    const gap = (a: Anchor) => a.provider === 'mirror' || a.provider === 'datapacket';
+    const cloud = new Set(LIVE_ANCHORS.filter((a) => !gap(a)).map((a) => a.country));
+    const gaps = LIVE_ANCHORS.filter(gap);
+    expect(gaps.length).toBeGreaterThan(30);
+    expect(new Set(gaps.map((a) => a.country)).size).toBe(gaps.length);
+    for (const a of gaps) {
+      expect(cloud.has(a.country), a.id).toBe(false);
+      expect(SCOUT_PROVIDERS.has(a.provider!), a.id).toBe(false);
+    }
+  });
+
+  it('has unique valid HTTPS anchors', () => {
     expect(new Set(LIVE_ANCHORS.map((a) => a.id)).size).toBe(LIVE_ANCHORS.length);
     expect(new Set(LIVE_ANCHORS.map((a) => a.url)).size).toBe(LIVE_ANCHORS.length);
-    expect(LIVE_ANCHORS.every((a) => a.provider !== 'mirror' && a.provider !== 'nzix')).toBe(true);
     for (const a of LIVE_ANCHORS) {
       expect(a.url, a.id).toMatch(/^https:\/\//);
       expect(Math.abs(a.lat), a.id).toBeLessThanOrEqual(90);
@@ -279,6 +301,7 @@ describe('expanded international anchor coverage', () => {
           return estimate(asked.map((a) => toPingResult(a, rtts.get(a.id)!)));
         };
         let est = ask(pickSpread(remaining, SCOUTS, random));
+        est = ask(pickRegional(remaining, est.center, random));
         for (const n of NEAR_ROUNDS) est = ask(pickNear(remaining, asked, est.center, n, random));
         expect(net.isLand(est.center.lat, est.center.lon), `${name} seed ${seed} on land at ${est.center.lat.toFixed(2)},${est.center.lon.toFixed(2)}`).toBe(true);
         const km = haversineKm(est.center, loc);
@@ -345,6 +368,7 @@ describe('expanded international anchor coverage', () => {
           return estimate(asked.map((a) => toPingResult(a, rtts.get(a.id)!)));
         };
         let est = ask(pickSpread(remaining, SCOUTS, random));
+        est = ask(pickRegional(remaining, est.center, random));
         for (const n of NEAR_ROUNDS) est = ask(pickNear(remaining, asked, est.center, n, random));
         const onLand = net.isLand(est.center.lat, est.center.lon);
         if (onLand) onLandCount++;

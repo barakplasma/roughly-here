@@ -19,6 +19,7 @@ npm run build      # typecheck + production bundle in dist/
 More reliable, non-CDN regional endpoints are the biggest accuracy win (especially outside North America and Europe).
 
 - An anchor must be an HTTPS endpoint fixed to one known city — **never** behind a CDN, anycast VIP, or global proxy.
+- `src/anchors/gaps.json` holds at most one server per country that has no cloud anchor. Remove a gap server if a cloud anchor opens there or its operator objects.
 - Prefer commercial cloud object-storage or regional ping endpoints with predictable `uncertaintyKm`.
 - Avoid high-risk TLDs commonly flagged by browser security filters (see `src/probe/plan.test.ts`).
 - Verify candidates from multiple continents before opening a PR:

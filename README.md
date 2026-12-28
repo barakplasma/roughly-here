@@ -1,6 +1,6 @@
 # Roughly Here
 
-**Live:** [roughlyhere.com](https://roughlyhere.com)
+**Live:** [barakplasma.github.io/roughly-here](https://barakplasma.github.io/roughly-here/) · a fork of [roughlyhere.com](https://roughlyhere.com) by Gage Berghoff
 
 Finds roughly where you are using only how long servers around the world take to answer — no GPS, no IP lookup. Everything runs in your browser on a 3D WebGL globe of undersea cables (with an automatic 2D canvas fallback).
 
@@ -8,7 +8,7 @@ Finds roughly where you are using only how long servers around the world take to
 
 ## How it works
 
-1. Your browser sends lightweight `HEAD` requests to ~56 staged servers picked from 238 commercial cloud endpoints across 43 countries.
+1. Your browser sends lightweight `HEAD` requests to ~70 staged servers picked from 238 commercial cloud endpoints across 43 countries, plus one gap server (a Datapacket test host or public Linux mirror) in each of 35 countries they do not reach.
 2. Light in fiber travels at ~200 km/ms, so each round-trip time puts a hard upper bound on your distance from that server. You must lie inside every circle.
 3. Within the overlap, the estimator solves jointly for your location and your connection's fixed local delay (like a GPS clock offset).
 
@@ -25,6 +25,8 @@ npm run typecheck  # src/ and functions/
 npm test
 npm run build      # static site in dist/
 ```
+
+Pushes to `main` deploy to GitHub Pages through `.github/workflows/pages.yml` (set **Settings → Pages → Source** to **GitHub Actions** once).
 
 Set `VITE_SITE_URL` in `.env.local` before building for your own domain, or add your own HTTPS anchors in `src/anchors/own.json`.
 
