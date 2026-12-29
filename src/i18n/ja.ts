@@ -197,7 +197,7 @@ export const ja: Strings = {
     'このサイトはCookieを使用せず、測定結果を受け取る独自サーバーも持ちません。アクセス数の集計（ページビューと参照元のみ・Cookie不使用）にはCloudflare Web Analyticsを利用しています。距離単位（km/mi）、表示言語、音声設定、測定履歴（任意）はこのブラウザ内だけに保存され、表示言語は位置推定には一切使われません。',
   aboutPrivacyP2: '「測定する」を押すまで通信は一切行われません。',
   aboutPrivacyP3:
-    '遅延を計測するため、ブラウザから商用クラウド各社（AWS、Microsoft Azure、Oracle、Vultr、Akamai、DigitalOcean、OVH、Hetzner、BinaryLane、Scaleway、Exoscale、Alibaba Cloud、Tencent Cloud、Huawei Cloud、Yandex Cloud）の公開エンドポイントへ小さなリクエストを送ります。通常のWebアクセスと同様に各サーバーにはIPアドレスが見えますが、それらのサーバーがこのページへIPや位置情報を返すことはなく、ブラウザは応答にかかったミリ秒だけを測ります。',
+    '遅延を計測するため、ブラウザから商用クラウド各社（AWS、Microsoft Azure、Oracle、Vultr、Akamai、DigitalOcean、OVH、Hetzner、BinaryLane、Scaleway、Exoscale、Alibaba Cloud、Tencent Cloud、Huawei Cloud、Yandex Cloud）、およびそれらの拠点がない国ではDatapacket、HOSTKEY、ServersCamp、Uztelecom、Measurement Lab（M-Lab）の公開エンドポイントへ小さなリクエストを送ります。通常のWebアクセスと同様に各サーバーにはIPアドレスが見えますが、それらのサーバーがこのページへIPや位置情報を返すことはなく、ブラウザは応答にかかったミリ秒だけを測ります。',
   aboutPrivacyP4:
     '「GPSと比較」はボタンを押した時だけ端末の位置情報を要求します。取得した位置はこのページ内での比較にのみ使われ、外部には送信されません。',
   aboutCreditsTitle: 'クレジット',

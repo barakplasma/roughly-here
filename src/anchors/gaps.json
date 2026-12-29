@@ -1,0 +1,172 @@
+[
+  {
+    "id": "datapacket-ath",
+    "provider": "datapacket",
+    "city": "Athens",
+    "country": "Greece",
+    "lat": 37.98,
+    "lon": 23.73,
+    "url": "https://ath.download.datapacket.com/100mb.bin",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "datapacket-prg",
+    "provider": "datapacket",
+    "city": "Prague",
+    "country": "Czechia",
+    "lat": 50.09,
+    "lon": 14.42,
+    "url": "https://prg.download.datapacket.com/100mb.bin",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "datapacket-cph",
+    "provider": "datapacket",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "lat": 55.68,
+    "lon": 12.57,
+    "url": "https://cph.download.datapacket.com/100mb.bin",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "datapacket-lis",
+    "provider": "datapacket",
+    "city": "Lisbon",
+    "country": "Portugal",
+    "lat": 38.72,
+    "lon": -9.14,
+    "url": "https://lis.download.datapacket.com/100mb.bin",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "datapacket-bru",
+    "provider": "datapacket",
+    "city": "Brussels",
+    "country": "Belgium",
+    "lat": 50.85,
+    "lon": 4.35,
+    "url": "https://bru.download.datapacket.com/100mb.bin",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "datapacket-los",
+    "provider": "datapacket",
+    "city": "Lagos",
+    "country": "Nigeria",
+    "lat": 6.52,
+    "lon": 3.38,
+    "url": "https://los.download.datapacket.com/100mb.bin",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "datapacket-eze",
+    "provider": "datapacket",
+    "city": "Buenos Aires",
+    "country": "Argentina",
+    "lat": -34.61,
+    "lon": -58.38,
+    "url": "https://eze.download.datapacket.com/100mb.bin",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "datapacket-lim",
+    "provider": "datapacket",
+    "city": "Lima",
+    "country": "Peru",
+    "lat": -12.05,
+    "lon": -77.04,
+    "url": "https://lim.download.datapacket.com/100mb.bin",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "mlab-tgd",
+    "provider": "mlab",
+    "city": "Podgorica",
+    "country": "Montenegro",
+    "lat": 42.36,
+    "lon": 19.25,
+    "url": "https://ndt-mlab1-tgd01.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "mlab-tnr",
+    "provider": "mlab",
+    "city": "Antananarivo",
+    "country": "Madagascar",
+    "lat": -18.8,
+    "lon": 47.48,
+    "url": "https://ndt-mlab1-tnr01.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "mlab-mpm",
+    "provider": "mlab",
+    "city": "Maputo",
+    "country": "Mozambique",
+    "lat": -25.92,
+    "lon": 32.57,
+    "url": "https://ndt-mlab1-mpm02.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "mlab-nbo",
+    "provider": "mlab",
+    "city": "Nairobi",
+    "country": "Kenya",
+    "lat": -1.28,
+    "lon": 36.82,
+    "url": "https://ndt-mlab1-nbo01.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "mlab-beg",
+    "provider": "mlab",
+    "city": "Belgrade",
+    "country": "Serbia",
+    "lat": 44.82,
+    "lon": 20.46,
+    "url": "https://ndt-mlab1-beg01.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "mlab-tun",
+    "provider": "mlab",
+    "city": "Tunis",
+    "country": "Tunisia",
+    "lat": 36.81,
+    "lon": 10.18,
+    "url": "https://ndt-mlab1-tun01.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "uztelecom-tas",
+    "provider": "uztelecom",
+    "city": "Tashkent",
+    "country": "Uzbekistan",
+    "lat": 41.31,
+    "lon": 69.28,
+    "url": "https://speedtest.uztelecom.uz/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "hostkey-rkv",
+    "provider": "hostkey",
+    "city": "Reykjavik",
+    "country": "Iceland",
+    "lat": 64.15,
+    "lon": -21.94,
+    "url": "https://spd-icsrv.hostkey.com/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "serverscamp-buh",
+    "provider": "serverscamp",
+    "city": "Bucharest",
+    "country": "Romania",
+    "lat": 44.43,
+    "lon": 26.1,
+    "url": "https://lg.serverscamp.com/",
+    "uncertaintyKm": 50
+  }
+]

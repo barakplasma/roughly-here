@@ -200,7 +200,7 @@ export const zhHant: Strings = {
     '本站不使用 Cookie，也沒有會接收你定位結果的自架伺服器。基本的無 Cookie 造訪統計（瀏覽次數與來源網域）由 Cloudflare Web Analytics 提供。距離單位（公里/英里）、顯示語言、音效設定與選用的本機歷史紀錄只儲存在你的瀏覽器中，顯示語言絕不會參與位置估算。',
   aboutPrivacyP2: '在你按下開始按鈕之前，不會送出任何測速請求。',
   aboutPrivacyP3:
-    '測速時，瀏覽器會向各大商用雲端業者（AWS、Microsoft Azure、Oracle、Vultr、Akamai、DigitalOcean、OVH、Hetzner、BinaryLane、Scaleway、Exoscale、阿里雲、騰訊雲、華為雲、Yandex Cloud）的公開節點送出輕量請求。與造訪一般網站相同，對方伺服器能看到你的 IP 位址，但不會將你的 IP 或位置回傳給本頁——瀏覽器只記錄回應的毫秒數。',
+    '測速時，瀏覽器會向各大商用雲端業者（AWS、Microsoft Azure、Oracle、Vultr、Akamai、DigitalOcean、OVH、Hetzner、BinaryLane、Scaleway、Exoscale、阿里雲、騰訊雲、華為雲、Yandex Cloud），以及在其未涵蓋的國家向 Datapacket、HOSTKEY、ServersCamp、Uztelecom 或 Measurement Lab（M-Lab）的公開節點送出輕量請求。與造訪一般網站相同，對方伺服器能看到你的 IP 位址，但不會將你的 IP 或位置回傳給本頁——瀏覽器只記錄回應的毫秒數。',
   aboutPrivacyP4: '只有在你按下「與 GPS 比較」時才會要求裝置定位，座標只留在本頁中比較，絕不會傳送到任何地方。',
   aboutCreditsTitle: '致謝',
   aboutCablesPrefix: '海底電纜：© ',

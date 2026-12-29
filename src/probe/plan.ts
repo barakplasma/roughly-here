@@ -6,6 +6,12 @@ import type { Anchor, LatLon } from '../types';
 
 /** Scouts in the first round, spread as evenly round the world as the list allows. */
 export const SCOUTS = 18;
+/**
+ * Second round: scouts spread within REGION_KM of the rough fix. A country whose traffic all leaves
+ * through a distant hub (Israel via Europe) looks like the hub until one of its own servers is asked.
+ */
+export const REGIONAL_SCOUTS = 14;
+const REGION_KM = 4500;
 /** Servers added in each later round, nearest the current fix first. */
 export const NEAR_ROUNDS = [24, 14];
 /** At most this many servers are asked in any one place, so one city's hosts share the load. */
@@ -17,7 +23,7 @@ export const SEED_MIN_FOR_NEAR_ONLY = 4;
 
 /** How many servers a run will ask, at most. Own anchors are always asked in addition to the public plan. */
 export function plannedCount(publicAvailable: number, ownCount = 0): number {
-  return ownCount + Math.min(publicAvailable, SCOUTS + NEAR_ROUNDS.reduce((a, b) => a + b, 0));
+  return ownCount + Math.min(publicAvailable, SCOUTS + REGIONAL_SCOUTS + NEAR_ROUNDS.reduce((a, b) => a + b, 0));
 }
 
 /** How many servers a seeded follow-up run will ask (skips global scouts, probes nearby only). */
@@ -81,6 +87,11 @@ export function pickSpread(anchors: Anchor[], n: number, random: () => number = 
     }
   }
   return picked;
+}
+
+/** Picks the second round: scouts spread evenly over the region around the rough fix. */
+export function pickRegional(remaining: Anchor[], center: LatLon, random?: () => number): Anchor[] {
+  return pickSpread(remaining.filter((a) => haversineKm(a, center) < REGION_KM), REGIONAL_SCOUTS, random);
 }
 
 /**

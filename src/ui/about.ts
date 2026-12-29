@@ -255,7 +255,7 @@ export function createAbout(): { button: HTMLElement; foot: HTMLElement; dismiss
       bylineCard,
       section(s.aboutWhatTitle, [s.aboutWhatP1], [s.aboutWhatP2]),
       section(s.aboutReadingTitle, [s.aboutReadingP1], [s.aboutReadingP2], [s.aboutReadingP3]),
-      section(s.aboutPrivacyTitle, [s.aboutPrivacyP1], [s.aboutPrivacyP2], [s.aboutPrivacyP3], [s.aboutPrivacyP4]),
+      section(s.aboutPrivacyTitle, [s.aboutPrivacyP1], [s.aboutPrivacyP2], [s.aboutPrivacyP3, ' (', link('M-Lab', 'https://www.measurementlab.net/privacy/'), ')'], [s.aboutPrivacyP4]),
       section(
         s.aboutCreditsTitle,
         [s.aboutCablesPrefix, link('OpenStreetMap', 'https://www.openstreetmap.org/copyright'), s.aboutCablesSuffix],
