@@ -161,7 +161,7 @@ describe('expanded international anchor coverage', () => {
   const people = decodePeople(peopleFile);
 
   it('uses gap servers only in countries without a cloud anchor, and never as global scouts', () => {
-    const gap = (a: Anchor) => a.provider === 'mirror' || a.provider === 'datapacket';
+    const gap = (a: Anchor) => ['mirror', 'datapacket', 'mlab'].includes(a.provider!);
     const cloud = new Set(LIVE_ANCHORS.filter((a) => !gap(a)).map((a) => a.country));
     const gaps = LIVE_ANCHORS.filter(gap);
     expect(gaps.length).toBeGreaterThan(30);

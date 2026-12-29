@@ -19,6 +19,7 @@ export const PROVIDER_NAMES: Record<string, string> = {
   huawei: 'Huawei Cloud',
   linode: 'Akamai',
   mirror: 'Linux mirror',
+  mlab: 'M-Lab',
   oracle: 'Oracle Cloud',
   ovh: 'OVH',
   scaleway: 'Scaleway',

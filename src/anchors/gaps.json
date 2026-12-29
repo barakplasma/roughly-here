@@ -348,5 +348,35 @@
     "lon": 105.84,
     "url": "https://mirror.bizflycloud.vn/debian/project/trace/master",
     "uncertaintyKm": 100
+  },
+  {
+    "id": "mlab-tgd",
+    "provider": "mlab",
+    "city": "Podgorica",
+    "country": "Montenegro",
+    "lat": 42.36,
+    "lon": 19.25,
+    "url": "https://ndt-mlab1-tgd01.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "mlab-tnr",
+    "provider": "mlab",
+    "city": "Antananarivo",
+    "country": "Madagascar",
+    "lat": -18.8,
+    "lon": 47.48,
+    "url": "https://ndt-mlab1-tnr01.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
+  },
+  {
+    "id": "mlab-mpm",
+    "provider": "mlab",
+    "city": "Maputo",
+    "country": "Mozambique",
+    "lat": -25.92,
+    "lon": 32.57,
+    "url": "https://ndt-mlab1-mpm02.mlab-oti.measurement-lab.org/",
+    "uncertaintyKm": 50
   }
 ]

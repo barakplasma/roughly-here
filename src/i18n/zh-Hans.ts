@@ -200,7 +200,7 @@ export const zhHans: Strings = {
     '本站不使用 Cookie，也没有会收集你定位结果的自建服务器。基础无 Cookie 访问统计（浏览量与来源域名）由 Cloudflare Web Analytics 提供。单位（公里/英里）、显示语言、音效开关和可选的本地历史记录仅保存在你的浏览器中，显示语言绝不会参与位置估算。',
   aboutPrivacyP2: '在你点击开始按钮之前，不会发送任何测速请求。',
   aboutPrivacyP3:
-    '测速时，浏览器会向各大商用云厂商（AWS、Microsoft Azure、Oracle、Vultr、Akamai、DigitalOcean、OVH、Hetzner、BinaryLane、Scaleway、Exoscale、阿里云、腾讯云、华为云、Yandex Cloud），以及在其未覆盖的国家向 Datapacket 或公共 Linux 镜像站的公开节点发起轻量请求。与访问任何网页一样，对方服务器能看到你的 IP 地址，但它们不会向本页面回传你的 IP 或位置——浏览器只记录响应毫秒数。',
+    '测速时，浏览器会向各大商用云厂商（AWS、Microsoft Azure、Oracle、Vultr、Akamai、DigitalOcean、OVH、Hetzner、BinaryLane、Scaleway、Exoscale、阿里云、腾讯云、华为云、Yandex Cloud），以及在其未覆盖的国家向 Datapacket、Measurement Lab（M-Lab）或公共 Linux 镜像站的公开节点发起轻量请求。与访问任何网页一样，对方服务器能看到你的 IP 地址，但它们不会向本页面回传你的 IP 或位置——浏览器只记录响应毫秒数。',
   aboutPrivacyP4: '仅在你点击“与 GPS 对比”时才会请求设备定位，坐标只留在本页内存中对比，绝不会发送到任何地方。',
   aboutCreditsTitle: '致谢',
   aboutCablesPrefix: '海底光缆：© ',
