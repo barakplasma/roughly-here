@@ -196,7 +196,7 @@ export const ko: Strings = {
     '이 사이트는 쿠키를 쓰지 않으며 측정 결과를 받아보는 자체 서버도 없습니다. 기본적인 쿠키 없는 방문 통계(페이지 조회와 유입 출처)는 Cloudflare Web Analytics로 집계합니다. 거리 단위(km/mi), 표시 언어, 소리 설정, 선택적 측정 기록은 이 브라우저에만 저장되며, 표시 언어는 위치 추정에 절대 사용되지 않습니다.',
   aboutPrivacyP2: '시작 버튼을 누르기 전에는 어떠한 측정 요청도 보내지 않습니다.',
   aboutPrivacyP3:
-    '측정을 위해 브라우저가 상용 클라우드 업체(AWS, Microsoft Azure, Oracle, Vultr, Akamai, DigitalOcean, OVH, Hetzner, BinaryLane, Scaleway, Exoscale, Alibaba Cloud, Tencent Cloud, Huawei Cloud, Yandex Cloud)와, 이들이 없는 국가에서는 Datapacket, Measurement Lab(M-Lab) 또는 공개 Linux 미러의 공개 엔드포인트에 작은 요청을 보냅니다. 일반 웹사이트 접속과 마찬가지로 각 서버는 IP 주소를 볼 수 있지만 이 페이지로 IP나 위치를 돌려주지 않으며, 브라우저는 응답에 걸린 밀리초만 측정합니다.',
+    '측정을 위해 브라우저가 상용 클라우드 업체(AWS, Microsoft Azure, Oracle, Vultr, Akamai, DigitalOcean, OVH, Hetzner, BinaryLane, Scaleway, Exoscale, Alibaba Cloud, Tencent Cloud, Huawei Cloud, Yandex Cloud)와, 이들이 없는 국가에서는 Datapacket, HOSTKEY, ServersCamp, Uztelecom 또는 Measurement Lab(M-Lab)의 공개 엔드포인트에 작은 요청을 보냅니다. 일반 웹사이트 접속과 마찬가지로 각 서버는 IP 주소를 볼 수 있지만 이 페이지로 IP나 위치를 돌려주지 않으며, 브라우저는 응답에 걸린 밀리초만 측정합니다.',
   aboutPrivacyP4: '‘GPS와 비교’는 버튼을 누를 때만 기기 위치를 요청하며, 이 좌표는 페이지 안에서만 비교되고 어디로도 전송되지 않습니다.',
   aboutCreditsTitle: '출처',
   aboutCablesPrefix: '해저 케이블: © ',

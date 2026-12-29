@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import networkFile from '../../public/data/network.json';
 import peopleFile from '../../public/data/people.json';
+import gapAnchors from '../anchors/gaps.json';
 import { LIVE_ANCHORS } from '../anchors';
 import { decodePeople, estimate, mulberry32, setNetwork, setPeople, simulateRtt, toPingResult } from '../estimator';
 import { REALISTIC_RUNS, type RealisticRun } from '../estimator/testFixtures';
@@ -161,10 +162,11 @@ describe('expanded international anchor coverage', () => {
   const people = decodePeople(peopleFile);
 
   it('uses gap servers only in countries without a cloud anchor, and never as global scouts', () => {
-    const gap = (a: Anchor) => ['mirror', 'datapacket', 'mlab'].includes(a.provider!);
+    const ids = new Set(gapAnchors.map((a) => a.id));
+    const gap = (a: Anchor) => ids.has(a.id);
     const cloud = new Set(LIVE_ANCHORS.filter((a) => !gap(a)).map((a) => a.country));
     const gaps = LIVE_ANCHORS.filter(gap);
-    expect(gaps.length).toBeGreaterThan(30);
+    expect(gaps.length).toBeGreaterThan(10);
     expect(new Set(gaps.map((a) => a.country)).size).toBe(gaps.length);
     for (const a of gaps) {
       expect(cloud.has(a.country), a.id).toBe(false);
@@ -172,7 +174,8 @@ describe('expanded international anchor coverage', () => {
     }
   });
 
-  it('has unique valid HTTPS anchors', () => {
+  it('has unique valid HTTPS anchors with no volunteer mirrors', () => {
+    expect(LIVE_ANCHORS.every((a) => a.provider !== 'mirror' && a.provider !== 'nzix')).toBe(true);
     expect(new Set(LIVE_ANCHORS.map((a) => a.id)).size).toBe(LIVE_ANCHORS.length);
     expect(new Set(LIVE_ANCHORS.map((a) => a.url)).size).toBe(LIVE_ANCHORS.length);
     for (const a of LIVE_ANCHORS) {
